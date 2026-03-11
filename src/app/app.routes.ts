@@ -6,7 +6,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/todo-home/todo-home.component').then(m => m.TodoHomeComponent)
   },
   {
-    path: 'todo/:id',
+    path: 'post/:id',
     loadComponent: () => import('./pages/todo-detail/todo-detail.component').then(m => m.TodoDetailComponent)
   },
   {

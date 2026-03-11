@@ -1,0 +1,146 @@
+<main class="max-w-4xl mx-auto p-6 sm:p-12 bg-slate-800 rounded-2xl shadow-2xl border border-white/5 backdrop-blur-md my-12 relative overflow-hidden">
+    <!-- Users Icon/Badge -->
+    <div class="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2 bg-slate-900/50 border border-slate-700/50 rounded-full px-4 py-2 text-sm text-slate-300 shadow-sm transition-all hover:bg-slate-800 cursor-help" title="Active Users from Database">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span class="font-medium whitespace-nowrap">
+            @if (userService.loading()) {
+                Loading...
+            } @else {
+                {{ userService.users().length }} Users
+            }
+        </span>
+    </div>
+
+    <header class="text-center mb-8 mt-6 sm:mt-0">
+        <h1 class="text-4xl font-extrabold bg-gradient-to-br from-blue-400 to-purple-500 bg-clip-text text-transparent mb-2">
+            Workspace Manager
+        </h1>
+        <p class="text-slate-400 text-lg m-0">Organize tasks and team members efficiently.</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="flex justify-center mb-8">
+        <div class="inline-flex bg-slate-900/50 p-1.5 rounded-xl border border-slate-700/50">
+            <button 
+                (click)="activeTab = 'todos'"
+                class="px-8 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-2"
+                [class.bg-slate-700]="activeTab === 'todos'"
+                [class.text-white]="activeTab === 'todos'"
+                [class.shadow-sm]="activeTab === 'todos'"
+                [class.text-slate-400]="activeTab !== 'todos'"
+                [class.hover:text-slate-300]="activeTab !== 'todos'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Posts
+            </button>
+            <button 
+                (click)="activeTab = 'users'"
+                class="px-8 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-2"
+                [class.bg-slate-700]="activeTab === 'users'"
+                [class.text-white]="activeTab === 'users'"
+                [class.shadow-sm]="activeTab === 'users'"
+                [class.text-slate-400]="activeTab !== 'users'"
+                [class.hover:text-slate-300]="activeTab !== 'users'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Users
+            </button>
+        </div>
+    </div>
+
+    <!-- Actions (Add button based on active tab) -->
+    <div class="flex justify-end mb-6">
+        @if (activeTab === 'todos') {
+            <button (click)="openTodoModal()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-lg font-medium shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 transition-all cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Post
+            </button>
+        } @else {
+            <button (click)="openUserModal()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-purple-500 to-pink-600 text-white rounded-lg font-medium shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 hover:-translate-y-0.5 transition-all cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                Add User
+            </button>
+        }
+    </div>
+
+    <!-- Content Area -->
+    <div class="relative min-h-[300px]">
+        @if (activeTab === 'todos') {
+            <div class="animate-[fadeIn_0.3s_ease-out]">
+                <app-todo-list />
+            </div>
+        } @else {
+            <div class="animate-[fadeIn_0.3s_ease-out]">
+                <app-user-list />
+            </div>
+        }
+    </div>
+</main>
+
+<!-- Todo Modal -->
+@if (todoService.isModalOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
+        <!-- Backdrop close -->
+        <div class="absolute inset-0 cursor-pointer" (click)="closeTodoModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-2xl bg-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-slate-700 overflow-hidden animate-[slideUp_0.3s_ease-out]">
+            <div class="flex items-center justify-between p-5 sm:p-6 border-b border-slate-700/50 bg-slate-900/40">
+                <h3 class="text-xl font-bold text-white m-0 flex items-center gap-2">
+                    <span class="bg-blue-500/20 text-blue-400 p-1.5 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </span>
+                    {{ todoService.editingId() !== null ? 'Edit Post' : 'New Post' }}
+                </h3>
+                <button (click)="closeTodoModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-md p-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6">
+                <app-todo-form (close)="closeTodoModal()" />
+            </div>
+        </div>
+    </div>
+}
+
+<!-- User Modal -->
+@if (userService.isModalOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
+        <!-- Backdrop close -->
+        <div class="absolute inset-0 cursor-pointer" (click)="closeUserModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-lg bg-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-slate-700 overflow-hidden animate-[slideUp_0.3s_ease-out]">
+            <div class="flex items-center justify-between p-5 sm:p-6 border-b border-slate-700/50 bg-slate-900/40">
+                <h3 class="text-xl font-bold text-white m-0 flex items-center gap-2">
+                    <span class="bg-purple-500/20 text-purple-400 p-1.5 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle></svg>
+                    </span>
+                    {{ userService.editingUserId() !== null ? 'Edit User' : 'New User' }}
+                </h3>
+                <button (click)="closeUserModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-md p-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6">
+                <app-user-form (close)="closeUserModal()" />
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+</style>
+
+<app-toast-container />

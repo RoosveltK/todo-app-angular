@@ -1,20 +1,43 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TodoFormComponent } from '../../components/todo-form/todo-form.component';
 import { TodoListComponent } from '../../components/todo-list/todo-list.component';
+import { UserFormComponent } from '../../components/user-form/user-form.component';
+import { UserListComponent } from '../../components/user-list/user-list.component';
+import { ToastContainerComponent } from '../../components/toast-container/toast-container.component';
+import { UserService } from '../../services/user.service';
+import { TodoService } from '../../services/todo.service';
 
 @Component({
   selector: 'app-todo-home',
-  imports: [TodoFormComponent, TodoListComponent],
-  template: `
-    <main class="max-w-2xl mx-auto p-12 bg-slate-800 rounded-2xl shadow-2xl border border-white/5 backdrop-blur-md my-12">
-      <header class="text-center mb-10">
-        <h1 class="text-4xl font-extrabold bg-gradient-to-br from-blue-400 to-purple-500 bg-clip-text text-transparent mb-2">Todo List</h1>
-        <p class="text-slate-400 text-lg m-0">Manage your tasks efficiently.</p>
-      </header>
-      <app-todo-form />
-      <app-todo-list />
-    </main>
-  `,
+  standalone: true,
+  imports: [CommonModule, TodoFormComponent, TodoListComponent, UserFormComponent, UserListComponent, ToastContainerComponent],
+  templateUrl: './todo-home.html',
   styles: ``
 })
-export class TodoHomeComponent {}
+export class TodoHomeComponent {
+  userService = inject(UserService);
+  todoService = inject(TodoService);
+
+  activeTab: 'todos' | 'users' = 'todos';
+
+  openTodoModal() {
+    this.todoService.resetInput();
+    this.todoService.editingId.set(null);
+    this.todoService.isModalOpen.set(true);
+  }
+
+  openUserModal() {
+    this.userService.resetInput();
+    this.userService.editingUserId.set(null);
+    this.userService.isModalOpen.set(true);
+  }
+
+  closeTodoModal() {
+    this.todoService.isModalOpen.set(false);
+  }
+
+  closeUserModal() {
+    this.userService.isModalOpen.set(false);
+  }
+}
